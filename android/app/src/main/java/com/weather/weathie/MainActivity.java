@@ -1,4 +1,4 @@
-package com.weather.app;
+package com.weather.weathie;
 
 import com.getcapacitor.BridgeActivity;
 

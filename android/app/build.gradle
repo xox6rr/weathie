@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace = "com.weather.app"
+    namespace = "com.weather.weathie"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.weather.app"
+        applicationId "com.weather.weathie"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

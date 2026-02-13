@@ -235,6 +235,19 @@ function updateMoonPhaseWidget(latitude, longitude) {
     // Update moon shadow with precise positioning
     if (widgetElements.moonSphere) {
         const moonShadow = widgetElements.moonSphere.querySelector('.moon-shadow');
+
+        // Remove all phase classes
+        widgetElements.moonSphere.classList.remove('full-moon', 'new-moon', 'crescent');
+
+        // Add appropriate class based on phase
+        if (illumination > 95) {
+            widgetElements.moonSphere.classList.add('full-moon');
+        } else if (illumination < 5) {
+            widgetElements.moonSphere.classList.add('new-moon');
+        } else if (illumination < 30 || illumination > 70) {
+            widgetElements.moonSphere.classList.add('crescent');
+        }
+
         if (moonShadow) {
             // Calculate shadow width based on precise illumination
             const shadowWidth = 100 - illumination;
@@ -248,17 +261,17 @@ function updateMoonPhaseWidget(latitude, longitude) {
                 moonShadow.style.left = '0';
                 moonShadow.style.right = 'auto';
                 moonShadow.style.borderRadius = '100% 0 0 100%';
-                moonShadow.style.background = 'linear-gradient(to right, rgba(0, 0, 0, 0.7), transparent)';
+                moonShadow.style.background = 'linear-gradient(to right, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.4) 50%, transparent)';
             } else {
                 // Waxing - shadow from right
                 moonShadow.style.right = '0';
                 moonShadow.style.left = 'auto';
                 moonShadow.style.borderRadius = '0 100% 100% 0';
-                moonShadow.style.background = 'linear-gradient(to left, rgba(0, 0, 0, 0.7), transparent)';
+                moonShadow.style.background = 'linear-gradient(to left, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.4) 50%, transparent)';
             }
 
-            // Adjust shadow opacity based on phase
-            const shadowOpacity = 0.3 + (shadowWidth / 100) * 0.4;
+            // Adjust shadow opacity based on phase for more realism
+            const shadowOpacity = 0.5 + (shadowWidth / 100) * 0.35;
             moonShadow.style.opacity = shadowOpacity;
         }
     }

@@ -1,4 +1,4 @@
-package com.weather.app;
+package com.weather.weathie;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;

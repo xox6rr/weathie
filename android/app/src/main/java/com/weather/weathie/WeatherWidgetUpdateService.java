@@ -1,4 +1,4 @@
-package com.weather.app;
+package com.weather.weathie;
 
 import android.app.job.JobParameters;
 import android.app.job.JobService;
