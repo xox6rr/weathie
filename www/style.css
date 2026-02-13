@@ -1033,6 +1033,48 @@ body {
 
 /* Tablets */
 @media (max-width: 768px) {
+    /* Performance optimizations for mobile */
+    * {
+        /* Disable expensive 3D transforms on mobile */
+        transform-style: flat !important;
+    }
+    
+    .particle {
+        /* Reduce blur on mobile for better performance */
+        backdrop-filter: none !important;
+        opacity: 0.2;
+    }
+    
+    .weather-icon-3d,
+    .logo-icon {
+        /* Simplify animations on mobile */
+        animation: none !important;
+    }
+    
+    /* Reduce backdrop blur for better performance */
+    .search-wrapper,
+    .location-info,
+    .current-weather-card,
+    .hourly-item,
+    .forecast-card,
+    .info-card {
+        backdrop-filter: blur(10px) !important;
+    }
+    
+    /* Use GPU acceleration for smooth scrolling */
+    .hourly-scroll {
+        -webkit-overflow-scrolling: touch;
+        will-change: scroll-position;
+    }
+    
+    /* Simplify hover effects on mobile */
+    .stat-item:hover,
+    .hourly-item:hover,
+    .forecast-card:hover,
+    .info-card:hover {
+        transform: none !important;
+    }
+    
     .app-wrapper {
         padding: var(--spacing-sm);
     }
@@ -1053,6 +1095,8 @@ body {
     .weather-icon-3d {
         font-size: 6rem;
         margin: 0 auto;
+        /* Use will-change for better performance */
+        will-change: transform;
     }
     
     .city-name {
@@ -1213,5 +1257,402 @@ body {
     
     .weather-container {
         display: block !important;
+    }
+}
+
+/* ========================================
+   PREMIUM 3D WIDGETS
+   ======================================== */
+.premium-widgets-section {
+    animation: slideUp 0.6s ease 0.5s both;
+}
+
+.widgets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.widget-3d {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+}
+
+.widget-3d::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity var(--transition-slow);
+}
+
+.widget-3d:hover::before {
+    opacity: 1;
+}
+
+.widget-3d:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-8px) rotateX(2deg);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.widget-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.widget-header i {
+    font-size: 1.5rem;
+    background: var(--gradient-warm);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.widget-header h4 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Weather Clock Widget */
+.weather-clock-widget {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+}
+
+.clock-display {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: var(--spacing-md) 0;
+    gap: var(--spacing-md);
+}
+
+.clock-face {
+    flex: 1;
+}
+
+.clock-time {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    background: var(--gradient-success);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    animation: pulse 2s ease infinite;
+}
+
+.clock-date {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.clock-weather-icon {
+    font-size: 4rem;
+    animation: float3D 3s ease-in-out infinite;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+}
+
+.clock-weather-icon i {
+    background: var(--gradient-warm);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.clock-temp {
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    padding: var(--spacing-sm);
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Precipitation Radar Widget */
+.precipitation-widget {
+    background: linear-gradient(135deg, rgba(79, 172, 254, 0.15) 0%, rgba(0, 242, 254, 0.15) 100%);
+}
+
+.radar-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-lg) 0;
+}
+
+.radar-circle {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79, 172, 254, 0.2) 0%, rgba(0, 242, 254, 0.05) 100%);
+    border: 2px solid rgba(79, 172, 254, 0.3);
+    overflow: hidden;
+}
+
+.radar-grid {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+}
+
+.radar-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(79, 172, 254, 0.2);
+    border-radius: 50%;
+}
+
+.radar-ring:nth-child(1) {
+    width: 33%;
+    height: 33%;
+}
+
+.radar-ring:nth-child(2) {
+    width: 66%;
+    height: 66%;
+}
+
+.radar-ring:nth-child(3) {
+    width: 100%;
+    height: 100%;
+}
+
+.radar-sweep {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 50%;
+    height: 2px;
+    background: linear-gradient(to right, rgba(79, 172, 254, 0.8), transparent);
+    transform-origin: left center;
+    animation: radarSweep 3s linear infinite;
+    filter: drop-shadow(0 0 10px rgba(79, 172, 254, 0.8));
+}
+
+@keyframes radarSweep {
+    0% {
+        transform: translate(0, -50%) rotate(0deg);
+    }
+    100% {
+        transform: translate(0, -50%) rotate(360deg);
+    }
+}
+
+.radar-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    background: rgba(79, 172, 254, 0.8);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(79, 172, 254, 0.8);
+    animation: pulse 2s ease infinite;
+}
+
+.precipitation-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+}
+
+.precip-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--spacing-sm);
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.precip-label {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+}
+
+.precip-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: var(--gradient-success);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Moon Phase Widget */
+.moon-phase-widget {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(236, 72, 153, 0.15) 100%);
+}
+
+.moon-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-lg) 0;
+}
+
+.moon-container {
+    position: relative;
+    width: 180px;
+    height: 180px;
+}
+
+.moon-sphere {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #f0f0f0, #8b8b8b);
+    box-shadow: inset -20px -20px 40px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(139, 92, 246, 0.3);
+    overflow: hidden;
+    animation: moonRotate 20s linear infinite;
+    transform-style: preserve-3d;
+}
+
+@keyframes moonRotate {
+    0% {
+        transform: rotateY(0deg);
+    }
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+.moon-light {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), transparent 60%);
+    border-radius: 50%;
+}
+
+.moon-shadow {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to left, rgba(0, 0, 0, 0.6), transparent);
+    border-radius: 0 100% 100% 0;
+    transition: all var(--transition-slow);
+}
+
+.moon-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.3), transparent 70%);
+    border-radius: 50%;
+    animation: moonGlow 3s ease-in-out infinite;
+}
+
+@keyframes moonGlow {
+    0%, 100% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}
+
+.moon-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-sm);
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.moon-phase-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    background: var(--gradient-secondary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.moon-illumination {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+/* Responsive Widgets */
+@media (max-width: 768px) {
+    .widgets-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .clock-time {
+        font-size: 2.5rem;
+    }
+    
+    .clock-weather-icon {
+        font-size: 3rem;
+    }
+    
+    .radar-circle,
+    .moon-container {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .clock-display {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .clock-time {
+        font-size: 2rem;
+    }
+    
+    .radar-circle,
+    .moon-container {
+        width: 120px;
+        height: 120px;
     }
 }

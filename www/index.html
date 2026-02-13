@@ -7,7 +7,13 @@
     <meta name="description" content="Premium 3D Weather App with 5-day forecast, air quality, and UV index">
     <meta name="theme-color" content="#6366f1">
     <link rel="manifest" href="manifest.json">
-    <title>Weather </title>
+    <link rel="icon" type="image/png" sizes="48x48" href="icon-48.png">
+    <link rel="icon" type="image/png" sizes="72x72" href="icon-72.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="icon-96.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="icon-144.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
+    <title>Weathie</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +38,7 @@
             <div class="header-content">
                 <div class="logo-section">
                     <i class="fas fa-cloud-sun-rain logo-icon"></i>
-                    <h1>Weather</h1>
+                    <h1>Weathie</h1>
                 </div>
                 <div class="location-info" id="locationInfo">
                     <i class="fas fa-map-marker-alt"></i>
@@ -231,17 +237,95 @@
                     </div>
                 </div>
             </section>
+
+            <!-- Premium 3D Widgets Section -->
+            <section class="premium-widgets-section">
+                <h3 class="section-title">
+                    <i class="fas fa-cube"></i>
+                    Premium 3D Widgets
+                </h3>
+                <div class="widgets-grid">
+                    <!-- Weather Clock Widget -->
+                    <div class="widget-3d weather-clock-widget">
+                        <div class="widget-header">
+                            <i class="fas fa-clock"></i>
+                            <h4>Weather Clock</h4>
+                        </div>
+                        <div class="clock-display">
+                            <div class="clock-face">
+                                <div class="clock-time" id="clockTime">--:--</div>
+                                <div class="clock-date" id="clockDate">Loading...</div>
+                            </div>
+                            <div class="clock-weather-icon" id="clockWeatherIcon">
+                                <i class="fas fa-cloud-sun"></i>
+                            </div>
+                        </div>
+                        <div class="clock-temp" id="clockTemp">--°C</div>
+                    </div>
+
+                    <!-- Precipitation Radar Widget -->
+                    <div class="widget-3d precipitation-widget">
+                        <div class="widget-header">
+                            <i class="fas fa-cloud-rain"></i>
+                            <h4>Precipitation</h4>
+                        </div>
+                        <div class="radar-display">
+                            <div class="radar-circle">
+                                <div class="radar-sweep"></div>
+                                <div class="radar-grid">
+                                    <div class="radar-ring"></div>
+                                    <div class="radar-ring"></div>
+                                    <div class="radar-ring"></div>
+                                </div>
+                                <div class="radar-center"></div>
+                            </div>
+                        </div>
+                        <div class="precipitation-info">
+                            <div class="precip-item">
+                                <span class="precip-label">Chance</span>
+                                <span class="precip-value" id="precipChance">--%</span>
+                            </div>
+                            <div class="precip-item">
+                                <span class="precip-label">Humidity</span>
+                                <span class="precip-value" id="precipHumidity">--%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Moon Phase Widget -->
+                    <div class="widget-3d moon-phase-widget">
+                        <div class="widget-header">
+                            <i class="fas fa-moon"></i>
+                            <h4>Moon Phase</h4>
+                        </div>
+                        <div class="moon-display">
+                            <div class="moon-container">
+                                <div class="moon-sphere" id="moonSphere">
+                                    <div class="moon-light"></div>
+                                    <div class="moon-shadow"></div>
+                                </div>
+                                <div class="moon-glow"></div>
+                            </div>
+                        </div>
+                        <div class="moon-info">
+                            <div class="moon-phase-name" id="moonPhaseName">Loading...</div>
+                            <div class="moon-illumination" id="moonIllumination">--% Illuminated</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </main>
 
         <!-- Footer -->
         <footer class="app-footer">
-            <p>© 2026 Weather by Priyam </p>
+            <p>© 2026 Weathie by Priyam </p>
             <p class="last-updated">Last updated: <span id="lastUpdated">--</span></p>
         </footer>
     </div>
 
     <script src="weather-effects.js"></script>
     <script src="script.js"></script>
+    <script src="widgets-precision.js"></script>
 </body>
 
 </html>

@@ -43,26 +43,30 @@ class WeatherEffects {
     applyWeatherEffect(weatherId, isNight = false) {
         this.clearEffects();
 
+        // Reduce effects on mobile for better performance
+        const isMobile = window.innerWidth < 768;
+        const mobileReduction = isMobile ? 0.4 : 1; // 40% on mobile
+
         // Thunderstorm
         if (weatherId >= 200 && weatherId < 300) {
-            this.createRainEffect(30);
+            this.createRainEffect(Math.floor(20 * mobileReduction));
             this.createLightningEffect();
         }
         // Drizzle
         else if (weatherId >= 300 && weatherId < 400) {
-            this.createRainEffect(15);
+            this.createRainEffect(Math.floor(10 * mobileReduction));
         }
         // Rain
         else if (weatherId >= 500 && weatherId < 600) {
             if (weatherId === 511) {
-                this.createSnowEffect(20); // Freezing rain as snow
+                this.createSnowEffect(Math.floor(12 * mobileReduction)); // Freezing rain as snow
             } else {
-                this.createRainEffect(weatherId >= 520 ? 40 : 25);
+                this.createRainEffect(Math.floor((weatherId >= 520 ? 25 : 15) * mobileReduction));
             }
         }
         // Snow
         else if (weatherId >= 600 && weatherId < 700) {
-            this.createSnowEffect(weatherId >= 620 ? 40 : 25);
+            this.createSnowEffect(Math.floor((weatherId >= 620 ? 25 : 15) * mobileReduction));
         }
         // Atmosphere (fog, mist, etc.)
         else if (weatherId >= 700 && weatherId < 800) {
@@ -71,14 +75,15 @@ class WeatherEffects {
         // Clear
         else if (weatherId === 800) {
             if (isNight) {
-                this.createStarsEffect(50);
+                this.createStarsEffect(Math.floor(30 * mobileReduction));
             } else {
                 this.createSunRaysEffect();
             }
         }
         // Clouds
         else if (weatherId > 800) {
-            this.createCloudEffect(weatherId === 801 ? 3 : weatherId === 802 ? 5 : 8);
+            const cloudCount = weatherId === 801 ? 2 : weatherId === 802 ? 3 : 5;
+            this.createCloudEffect(Math.floor(cloudCount * mobileReduction));
         }
     }
 

@@ -71,14 +71,42 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(updateDateTime, 60000); // Update every minute
 });
 
-function initializeApp() {
+async function initializeApp() {
   // Event Listeners
   elements.weatherForm.addEventListener("submit", handleSearch);
   elements.useLocationBtn.addEventListener("click", handleGeolocation);
 
-  // Try to get user's location on load
-  if (navigator.geolocation) {
-    handleGeolocation();
+  // Request location permissions on mobile
+  if (typeof Capacitor !== 'undefined' && Capacitor.isNativePlatform()) {
+    try {
+      const { Geolocation } = await import('@capacitor/geolocation');
+
+      // Check and request permissions
+      const permissionStatus = await Geolocation.checkPermissions();
+
+      if (permissionStatus.location !== 'granted') {
+        const requestResult = await Geolocation.requestPermissions();
+
+        if (requestResult.location === 'granted') {
+          // Permission granted, get location
+          handleGeolocationCapacitor();
+        }
+      } else {
+        // Already have permission
+        handleGeolocationCapacitor();
+      }
+    } catch (error) {
+      console.log('Geolocation permission error:', error);
+      // Fallback to browser geolocation
+      if (navigator.geolocation) {
+        handleGeolocation();
+      }
+    }
+  } else {
+    // Web browser - use standard geolocation
+    if (navigator.geolocation) {
+      handleGeolocation();
+    }
   }
 }
 
@@ -86,16 +114,18 @@ function initializeApp() {
 // PARTICLE ANIMATION BACKGROUND
 // ========================================
 function createParticles() {
-  const particleCount = window.innerWidth < 768 ? 20 : 40;
+  // Significantly reduce particles for better mobile performance
+  const particleCount = window.innerWidth < 768 ? 8 : 15;
 
   for (let i = 0; i < particleCount; i++) {
     const particle = document.createElement("div");
     particle.className = "particle";
 
-    const size = Math.random() * 60 + 20;
+    // Smaller particles for better performance
+    const size = Math.random() * 40 + 15;
     const startX = Math.random() * window.innerWidth;
-    const duration = Math.random() * 15 + 15;
-    const delay = Math.random() * 10;
+    const duration = Math.random() * 12 + 18; // Slower, smoother animation
+    const delay = Math.random() * 8;
 
     particle.style.width = `${size}px`;
     particle.style.height = `${size}px`;
@@ -103,6 +133,8 @@ function createParticles() {
     particle.style.bottom = `-${size}px`;
     particle.style.animationDuration = `${duration}s`;
     particle.style.animationDelay = `${delay}s`;
+    // Use will-change for better performance
+    particle.style.willChange = 'transform';
 
     elements.particlesContainer.appendChild(particle);
   }
@@ -167,6 +199,30 @@ function handleGeolocation() {
       console.error("Geolocation error:", error);
     }
   );
+}
+
+// Capacitor Geolocation Handler (for native apps)
+async function handleGeolocationCapacitor() {
+  try {
+    const { Geolocation } = await import('@capacitor/geolocation');
+
+    showLoading(true);
+    elements.currentLocation.textContent = "Detecting location...";
+
+    const coordinates = await Geolocation.getCurrentPosition({
+      enableHighAccuracy: true,
+      timeout: 10000,
+      maximumAge: 0
+    });
+
+    const { latitude, longitude } = coordinates.coords;
+    await fetchWeatherByCoords(latitude, longitude);
+  } catch (error) {
+    showLoading(false);
+    elements.currentLocation.textContent = "Location unavailable";
+    showNotification("Unable to retrieve your location", "error");
+    console.error("Capacitor Geolocation error:", error);
+  }
 }
 
 // ========================================
@@ -268,20 +324,25 @@ async function fetchWeatherByCoords(lat, lon) {
 function displayCurrentWeather(data) {
   const { main, weather, wind, visibility, sys, clouds } = data;
 
-  // Main info
+  // Main info with enhanced precision
   elements.cityName.textContent = data.name;
-  elements.tempValue.textContent = Math.round(main.temp);
+  // Display temperature with 1 decimal place for precision
+  elements.tempValue.textContent = main.temp.toFixed(1);
   elements.weatherDescription.textContent = weather[0].description;
-  elements.feelsLike.textContent = `Feels like ${Math.round(main.feels_like)}°C`;
+  // Feels like temperature with 1 decimal place
+  elements.feelsLike.textContent = `Feels like ${main.feels_like.toFixed(1)}°C`;
 
   // Weather icon
   updateWeatherIcon(weather[0].id, weather[0].icon);
 
-  // Quick stats
-  elements.humidity.textContent = `${main.humidity}%`;
-  elements.windSpeed.textContent = `${(wind.speed * 3.6).toFixed(1)} km/h`;
-  elements.pressure.textContent = `${main.pressure} hPa`;
-  elements.visibility.textContent = `${(visibility / 1000).toFixed(1)} km`;
+  // Quick stats with enhanced precision
+  elements.humidity.textContent = `${main.humidity.toFixed(1)}%`;
+  // Wind speed with 2 decimal places for precision
+  elements.windSpeed.textContent = `${(wind.speed * 3.6).toFixed(2)} km/h`;
+  // Pressure with 1 decimal place
+  elements.pressure.textContent = `${main.pressure.toFixed(1)} hPa`;
+  // Visibility with 2 decimal places
+  elements.visibility.textContent = `${(visibility / 1000).toFixed(2)} km`;
 
   // Sun times
   displaySunTimes(sys.sunrise, sys.sunset, data.timezone);
@@ -342,7 +403,7 @@ function displayHourlyForecast(data) {
     hourlyItem.innerHTML = `
             <div class="hourly-time">${timeString}</div>
             <i class="fas ${iconClass} hourly-icon"></i>
-            <div class="hourly-temp">${Math.round(item.main.temp)}°</div>
+            <div class="hourly-temp">${item.main.temp.toFixed(1)}°</div>
             <div class="hourly-desc">${item.weather[0].main}</div>
         `;
 
@@ -386,13 +447,13 @@ function displayFiveDayForecast(data) {
             <div class="forecast-date">${dateString}</div>
             <i class="fas ${iconClass} forecast-icon"></i>
             <div class="forecast-temps">
-                <span class="forecast-temp-high">${Math.round(item.main.temp_max)}°</span>
-                <span class="forecast-temp-low">${Math.round(item.main.temp_min)}°</span>
+                <span class="forecast-temp-high">${item.main.temp_max.toFixed(1)}°</span>
+                <span class="forecast-temp-low">${item.main.temp_min.toFixed(1)}°</span>
             </div>
             <div class="forecast-desc">${item.weather[0].description}</div>
             <div class="forecast-details">
-                <div><i class="fas fa-droplet"></i> ${item.main.humidity}%</div>
-                <div><i class="fas fa-wind"></i> ${(item.wind.speed * 3.6).toFixed(1)} km/h</div>
+                <div><i class="fas fa-droplet"></i> ${item.main.humidity.toFixed(1)}%</div>
+                <div><i class="fas fa-wind"></i> ${(item.wind.speed * 3.6).toFixed(2)} km/h</div>
             </div>
         `;
 
@@ -518,18 +579,20 @@ function displayAirQuality(data) {
 // ========================================
 function displayWindDetails(wind) {
   const degrees = wind.deg || 0;
-  const speed = (wind.speed * 3.6).toFixed(1);
-  const gust = wind.gust ? (wind.gust * 3.6).toFixed(1) : speed;
+  // Enhanced precision: 2 decimal places for wind speed
+  const speed = (wind.speed * 3.6).toFixed(2);
+  const gust = wind.gust ? (wind.gust * 3.6).toFixed(2) : speed;
 
-  // Rotate compass arrow
+  // Rotate compass arrow with precise degree
   elements.compassArrow.style.transform = `rotate(${degrees}deg)`;
 
-  // Get direction name
+  // Get precise direction name (16-point compass)
   const directions = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
   const index = Math.round(degrees / 22.5) % 16;
   const direction = directions[index];
 
-  elements.windDirection.textContent = `${direction} (${degrees}°)`;
+  // Display with precise degree (1 decimal)
+  elements.windDirection.textContent = `${direction} (${degrees.toFixed(1)}°)`;
   elements.windGust.textContent = `Gust: ${gust} km/h`;
 }
 

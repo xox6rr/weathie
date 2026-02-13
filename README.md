@@ -1,6 +1,6 @@
-# 🌤️ Weather 3D Pro - Premium Weather Application
+# 🌤️ Weathie - Premium 3D Weather Application
 
-A stunning, feature-rich 3D weather application with glassmorphism design, real-time data, and comprehensive weather information.
+A stunning, feature-rich 3D weather application with glassmorphism design, real-time data, comprehensive weather information, and premium 3D widgets.
 
 ## ✨ Features
 
@@ -44,6 +44,13 @@ A stunning, feature-rich 3D weather application with glassmorphism design, real-
 - **Loading States** - Beautiful loading animations
 - **Error Handling** - Graceful error messages
 - **Auto-Updates** - Timestamp showing last data update
+
+### 🎲 Premium 3D Widgets
+- **Weather Clock Widget** - Real-time clock with current weather icon and temperature
+- **Precipitation Radar Widget** - Animated radar showing precipitation chance and humidity
+- **Moon Phase Widget** - 3D moon visualization with current phase and illumination percentage
+- **Translucent Glassmorphism** - All widgets feature premium glass effects with 3D transforms
+- **Real-time Updates** - Widgets update automatically with live weather data
 
 ## 🚀 How to Use
 

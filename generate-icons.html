@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Generate Weather App Icons</title>
+</head>
+<body>
+    <canvas id="canvas" width="512" height="512"></canvas>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Create gradient background
+        const gradient = ctx.createLinearGradient(0, 0, 512, 512);
+        gradient.addColorStop(0, '#667eea');
+        gradient.addColorStop(0.5, '#764ba2');
+        gradient.addColorStop(1, '#f093fb');
+        
+        // Fill background with gradient
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 512, 512);
+        
+        // Add subtle glow effect
+        ctx.shadowColor = 'rgba(255, 255, 255, 0.3)';
+        ctx.shadowBlur = 30;
+        
+        // Draw sun (top left)
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.arc(180, 180, 80, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Sun rays
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 8; i++) {
+            const angle = (Math.PI * 2 / 8) * i;
+            const x1 = 180 + Math.cos(angle) * 100;
+            const y1 = 180 + Math.sin(angle) * 100;
+            const x2 = 180 + Math.cos(angle) * 130;
+            const y2 = 180 + Math.sin(angle) * 130;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+        }
+        
+        // Draw cloud (center)
+        ctx.shadowBlur = 20;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        
+        // Main cloud body
+        ctx.beginPath();
+        ctx.arc(256, 300, 60, 0, Math.PI * 2);
+        ctx.fill();
+        
+        ctx.beginPath();
+        ctx.arc(210, 310, 50, 0, Math.PI * 2);
+        ctx.fill();
+        
+        ctx.beginPath();
+        ctx.arc(300, 310, 50, 0, Math.PI * 2);
+        ctx.fill();
+        
+        ctx.beginPath();
+        ctx.arc(256, 330, 55, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Draw raindrops
+        ctx.fillStyle = '#60a5fa';
+        ctx.shadowBlur = 10;
+        
+        const dropPositions = [
+            [220, 380], [250, 400], [280, 380], [310, 400]
+        ];
+        
+        dropPositions.forEach(([x, y]) => {
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.quadraticCurveTo(x - 8, y + 15, x, y + 25);
+            ctx.quadraticCurveTo(x + 8, y + 15, x, y);
+            ctx.fill();
+        });
+        
+        // Download the image
+        setTimeout(() => {
+            canvas.toBlob((blob) => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'icon-512.png';
+                a.click();
+                URL.revokeObjectURL(url);
+                
+                // Generate smaller sizes
+                generateSmallerIcons();
+            });
+        }, 100);
+        
+        function generateSmallerIcons() {
+            const sizes = [192, 144, 96, 72, 48];
+            sizes.forEach(size => {
+                const smallCanvas = document.createElement('canvas');
+                smallCanvas.width = size;
+                smallCanvas.height = size;
+                const smallCtx = smallCanvas.getContext('2d');
+                smallCtx.drawImage(canvas, 0, 0, size, size);
+                
+                smallCanvas.toBlob((blob) => {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `icon-${size}.png`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
