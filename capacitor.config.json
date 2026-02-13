@@ -1,0 +1,7 @@
+
+{
+  "appId": "com.weather.app",
+  "appName": "weather",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
